@@ -1,0 +1,43 @@
+{% extends "layouts/practice_area.html" %}
+{% from "partials/practice_macros.html" import services_section, prose_section, faq_section %}
+
+{% set active_practice = "insolvency-transactions" %}
+{% set hero_title = "IP in Insolvency & Transactions" %}
+{% set lead_paragraphs = [
+  "Patents, trademarks, copyright and designs are often among the most valuable assets in a deal, and among the easiest to overlook. Auromaa Associates advises buyers, sellers, investors, lenders and insolvency professionals on IP transactions, so that the rights being bought, sold or secured are real, owned and properly transferred."
+] %}
+
+{% set cta_heading = "Discuss Your Transaction" %}
+{% set cta_line = "Tell us about your deal or insolvency matter, and we will explain how we can help." %}
+{% set cta_buttons = [
+  {"label": "Send an Enquiry", "primary": true, "preselect": "IP Transactions"},
+  {"label": "Request IP Due Diligence", "primary": false, "preselect": ""}
+] %}
+{% set cta_small_print = "This page gives general information and is not legal advice." %}
+
+{% block content %}
+  {{ services_section("Our IP Transaction Services", [
+    {"label": "IP due diligence:", "text": "checking who owns each right, whether it is valid and in force, and what licences, disputes or charges affect it."},
+    {"label": "IP in mergers and acquisitions:", "text": "identifying key IP, drafting IP warranties and protecting your position in the deal documents."},
+    {"label": "IP assignments and recordals:", "text": "drafting patent, trademark, design and copyright assignments, and recording them with the IP offices so the new owner can enforce them."},
+    {"label": "IP as security:", "text": "advising lenders and borrowers on using IP as collateral."},
+    {"label": "Portfolio clean-up:", "text": "fixing ownership gaps, lapsed rights and missing recordals before a sale or investment."}
+  ], "bg-white") }}
+
+  {{ prose_section("IP in Insolvency", [
+    "When a company becomes insolvent, its IP can be one of the main sources of value for creditors, but only if it is identified, maintained and sold correctly. We work with resolution professionals, liquidators, creditors and bidders, including in proceedings under India's Insolvency and Bankruptcy Code, to:"
+  ], [
+    {"label": "", "text": "Identify and verify the debtor's IP, and keep renewals paid so rights do not lapse."},
+    {"label": "", "text": "Review licences granted to or by the debtor."},
+    {"label": "", "text": "Support the sale or transfer of IP to bidders, and complete the recordals after the deal."}
+  ], "", "bg-slate-50") }}
+
+  {{ prose_section("Why IP Due Diligence Matters", [
+    "A trademark registered in a founder's name, a patent assigned but never recorded, or software written by a contractor without an assignment can all leave a buyer owning less than it paid for. A focused IP due diligence finds these problems while they can still be fixed or priced into the deal."
+  ], [], "", "bg-white") }}
+
+  {{ faq_section("Frequently Asked Questions", [
+    {"question": "Do IP assignments need to be recorded?", "answer": "Usually, yes. In many countries an unrecorded assignment can make it harder for the new owner to enforce the right, so we record every transfer with the relevant IP office."},
+    {"question": "Can a company's trademarks be sold during insolvency?", "answer": "Yes. IP is part of the debtor's assets and can be sold, assigned or licensed as part of a resolution plan or liquidation."}
+  ], "bg-slate-50") }}
+{% endblock %}

@@ -18,6 +18,7 @@ if str(WEBSITE_DIR) not in sys.path:
     sys.path.insert(0, str(WEBSITE_DIR))
 
 from main import app
+from blog_data import BLOG_POSTS
 
 HTML_ROUTES = [
     "/",
@@ -39,10 +40,16 @@ HTML_ROUTES = [
     "/practice-areas/plant-varieties",
     "/practice-areas/semiconductor-ic-layout",
     "/practice-areas/startup-msme",
+    "/practice-areas/pharmaceutical-ip",
+    "/practice-areas/insolvency-transactions",
+    "/practice-areas/licensing-franchising",
+    "/practice-areas/ip-portfolio-audits",
+    "/practice-areas/foreign-associate-desk",
     "/ipr-abstract",
     "/faq",
     "/news",
     "/blog",
+    *[f"/blog/{post['slug']}" for post in BLOG_POSTS],
     "/contact",
     "/disclaimer",
     "/privacy-policy",
@@ -515,5 +522,130 @@ async def test_seven_practice_area_pages_content_and_cta(client: AsyncClient):
         assert area_select is not None
         option_values = [opt.get("value") for opt in area_select.find_all("option")]
         assert preselect_value in option_values
+
+
+@pytest.mark.anyio
+async def test_second_set_practice_area_pages_content_and_cta(client: AsyncClient):
+    """Verify the 5 newly added practice area pages render document copy, CTA preselect hooks, and enquiry form."""
+    expected_pages = [
+        (
+            "/practice-areas/pharmaceutical-ip",
+            "Pharmaceutical IP & Regulatory",
+            ["Our Pharmaceutical IP Services", "Why Pharma IP Is Different", "Frequently Asked Questions", "Discuss Your Pharmaceutical IP"],
+            "Send an Enquiry",
+            "Pharmaceutical IP",
+            "Request an FTO Search",
+            "This page gives general information and is not legal advice.",
+        ),
+        (
+            "/practice-areas/insolvency-transactions",
+            "IP in Insolvency & Transactions",
+            ["Our IP Transaction Services", "IP in Insolvency", "Why IP Due Diligence Matters", "Frequently Asked Questions", "Discuss Your Transaction"],
+            "Send an Enquiry",
+            "IP Transactions",
+            "Request IP Due Diligence",
+            "This page gives general information and is not legal advice.",
+        ),
+        (
+            "/practice-areas/licensing-franchising",
+            "Licensing, Franchising & Technology Transfer",
+            ["Our Licensing Services", "What a Good Licence Covers", "Who We Work With", "Frequently Asked Questions", "Discuss Your Agreement"],
+            "Send an Enquiry",
+            "Licensing",
+            "Request a Contract Review",
+            "This page gives general information and is not legal advice.",
+        ),
+        (
+            "/practice-areas/ip-portfolio-audits",
+            "IP Portfolio Audits",
+            ["What Our IP Audit Covers", "What You Receive", "When to Run an IP Audit", "Frequently Asked Questions", "Find Out What Your IP Is Worth Protecting"],
+            "Book an IP Audit",
+            "IP Audit",
+            "Send an Enquiry",
+            "This page gives general information and is not legal advice.",
+        ),
+        (
+            "/practice-areas/foreign-associate-desk",
+            "Foreign Associate Desk for Indian IP Filings",
+            ["Our Services for Foreign Associates", "Indian Requirements Foreign Applicants Should Know", "How We Work With You", "Frequently Asked Questions", "Work With Us in India"],
+            "Send Instructions",
+            "Foreign Associate",
+            "Request Fee Schedule",
+            "This page gives general information and is not legal advice.",
+        ),
+    ]
+
+    for route, h1_text, h2_texts, preselect_label, preselect_value, secondary_label, small_print in expected_pages:
+        res = await client.get(route)
+        assert res.status_code == 200
+        assert "Return to Home" not in res.text, f"Route {route} is still using placeholder.html"
+
+        soup = BeautifulSoup(res.text, "html.parser")
+        h1 = soup.find("h1")
+        assert h1 is not None and h1.get_text(strip=True) == h1_text
+
+        page_h2s = [h.get_text(strip=True) for h in soup.find_all("h2")]
+        for expected_h2 in h2_texts:
+            assert expected_h2 in page_h2s, f"Missing H2 '{expected_h2}' on {route}"
+
+        preselect_link = soup.find("a", attrs={"data-preselect-area": preselect_value})
+        assert preselect_link is not None, f"Missing data-preselect-area='{preselect_value}' on {route}"
+        assert preselect_label in preselect_link.get_text(strip=True)
+        assert preselect_link.get("href") == "#enquiry"
+        assert secondary_label in res.text
+        assert small_print in res.text
+
+        area_select = soup.find("select", attrs={"id": "area_of_interest"})
+        assert area_select is not None
+        option_values = [opt.get("value") for opt in area_select.find_all("option")]
+        assert preselect_value in option_values
+
+
+@pytest.mark.anyio
+async def test_news_hidden_from_nav_and_footer(client: AsyncClient):
+    """Verify News links are hidden from navigation and footer while /news remains reachable."""
+    home_res = await client.get("/")
+    assert home_res.status_code == 200
+    soup = BeautifulSoup(home_res.text, "html.parser")
+
+    nav = soup.find("nav", attrs={"id": "main-nav"})
+    assert nav is not None
+    assert nav.find("a", attrs={"href": "/news"}) is None, "News link should be hidden from nav"
+
+    footer = soup.find("footer")
+    assert footer is not None
+    assert footer.find("a", attrs={"href": "/news"}) is None, "News link should be hidden from footer"
+
+    news_res = await client.get("/news")
+    assert news_res.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_blog_listing_and_detail_pages(client: AsyncClient):
+    """Verify Blog listing renders all 5 articles from the previous site and each detail page loads."""
+    res = await client.get("/blog")
+    assert res.status_code == 200
+    assert "Return to Home" not in res.text
+    soup = BeautifulSoup(res.text, "html.parser")
+    h1 = soup.find("h1")
+    assert h1 is not None and h1.get_text(strip=True) == "Blog"
+
+    articles = soup.find_all("article")
+    assert len(articles) == 5
+
+    listing_text = soup.get_text()
+    for post in BLOG_POSTS:
+        assert post["title"] in listing_text
+        detail_res = await client.get(f"/blog/{post['slug']}")
+        assert detail_res.status_code == 200
+        detail_soup = BeautifulSoup(detail_res.text, "html.parser")
+        detail_h1 = detail_soup.find("h1")
+        assert detail_h1 is not None and detail_h1.get_text(strip=True) == post["title"]
+        assert post["date"] in detail_res.text
+        assert "Back to All Blog Articles" in detail_res.text
+
+    missing_res = await client.get("/blog/non-existent-article")
+    assert missing_res.status_code == 404
+
 
 

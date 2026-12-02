@@ -64,7 +64,7 @@
           {% for item in bullets %}
           <li class="flex items-start space-x-3 bg-slate-50 border border-slate-200 rounded-lg p-4">
             <span class="material-symbols-outlined text-gold-500 text-lg mt-0.5 shrink-0">arrow_right</span>
-            <span><strong class="text-navy-950 font-semibold">{{ item.label }}</strong> {{ item.text }}</span>
+            <span>{% if item.label %}<strong class="text-navy-950 font-semibold">{{ item.label }}</strong> {% endif %}{{ item.text }}</span>
           </li>
           {% endfor %}
         </ul>

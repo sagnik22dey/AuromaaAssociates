@@ -1,0 +1,44 @@
+{% extends "layouts/practice_area.html" %}
+{% from "partials/practice_macros.html" import services_section, prose_section, faq_section %}
+
+{% set active_practice = "foreign-associate-desk" %}
+{% set hero_title = "Foreign Associate Desk for Indian IP Filings" %}
+{% set lead_paragraphs = [
+  "Auromaa Associates acts as Indian IP associate for law firms, patent attorneys and companies abroad. Our foreign associate desk handles patent, trademark and design filings in India for overseas clients, with clear reporting, prompt responses and a dedicated point of contact for every matter."
+] %}
+
+{% set cta_heading = "Work With Us in India" %}
+{% set cta_line = "Send us your instructions or ask for our fee schedule." %}
+{% set cta_buttons = [
+  {"label": "Send Instructions", "primary": true, "preselect": "Foreign Associate"},
+  {"label": "Request Fee Schedule", "primary": false, "preselect": ""}
+] %}
+{% set cta_small_print = "This page gives general information and is not legal advice." %}
+
+{% block content %}
+  {{ services_section("Our Services for Foreign Associates", [
+    {"label": "Patent filing in India:", "text": "PCT national phase entry, Paris Convention filings and direct applications, with specifications reviewed for Indian requirements."},
+    {"label": "Patent prosecution:", "text": "examination reports, hearings, oppositions and Indian compliance filings, including foreign filing statements and working statements."},
+    {"label": "Trademark filing in India:", "text": "direct filings and Madrid Protocol designations of India, with responses to objections and oppositions."},
+    {"label": "Designs and other rights:", "text": "industrial design, copyright and GI filings for foreign owners."},
+    {"label": "Searches and opinions:", "text": "patentability, freedom-to-operate and trademark clearance searches in India."},
+    {"label": "Renewals and portfolio management:", "text": "annuities, renewals and recordals of assignments and changes."},
+    {"label": "Enforcement:", "text": "infringement analysis, notices and litigation before Indian courts."}
+  ], "bg-white") }}
+
+  {{ prose_section("Indian Requirements Foreign Applicants Should Know", [], [
+    {"label": "Deadlines:", "text": "PCT national phase entry in India is due within 31 months of the priority date."},
+    {"label": "Address for service:", "text": "foreign applicants need an address for service in India, which we provide."},
+    {"label": "Foreign filing statements:", "text": "Indian patent applicants must disclose details of corresponding foreign applications at set stages of prosecution."},
+    {"label": "Working statements:", "text": "patentees must file a statement on whether the patent is worked in India once every three financial years."}
+  ], "We track each of these for you, so nothing is missed.", "bg-slate-50") }}
+
+  {{ prose_section("How We Work With You", [
+    "One named contact for each matter, quick acknowledgement of instructions, reporting in a format that suits your docketing, and transparent fee schedules agreed in advance."
+  ], [], "", "bg-white") }}
+
+  {{ faq_section("Frequently Asked Questions", [
+    {"question": "Can a foreign company file a patent directly in India?", "answer": "Yes. Foreign applicants need an address for service in India, and most file through an Indian patent agent, who handles the application and all Patent Office correspondence."},
+    {"question": "Can my Madrid trademark cover India?", "answer": "Yes. India is a member of the Madrid Protocol, and we handle any objections or oppositions raised by the Indian Trade Marks Registry."}
+  ], "bg-slate-50") }}
+{% endblock %}

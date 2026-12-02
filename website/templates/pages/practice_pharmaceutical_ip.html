@@ -1,0 +1,39 @@
+{% extends "layouts/practice_area.html" %}
+{% from "partials/practice_macros.html" import services_section, prose_section, faq_section %}
+
+{% set active_practice = "pharmaceutical-ip" %}
+{% set hero_title = "Pharmaceutical IP & Regulatory" %}
+{% set lead_paragraphs = [
+  "Bringing a medicine to market takes years of research and heavy investment. Strong pharmaceutical IP protects that investment, and clears the way to launch. Auromaa Associates advises pharmaceutical, biotech and life-sciences companies on pharmaceutical patents, drug name trademarks and the IP side of regulatory approvals, in India and internationally."
+] %}
+
+{% set cta_heading = "Discuss Your Pharmaceutical IP" %}
+{% set cta_line = "Tell us about your product or pipeline, and our pharma patent lawyers will explain your options." %}
+{% set cta_buttons = [
+  {"label": "Send an Enquiry", "primary": true, "preselect": "Pharmaceutical IP"},
+  {"label": "Request an FTO Search", "primary": false, "preselect": ""}
+] %}
+{% set cta_small_print = "This page gives general information and is not legal advice." %}
+
+{% block content %}
+  {{ services_section("Our Pharmaceutical IP Services", [
+    {"label": "Pharma patent filing:", "text": "drafting and filing patents for new molecules, formulations, salts, polymorphs, dosage forms, processes and new uses."},
+    {"label": "Patentability and Section 3(d) advice:", "text": "assessing whether an incremental innovation, such as a new form of a known drug, meets India's enhanced-efficacy requirement, and building the evidence to support it."},
+    {"label": "Freedom to operate:", "text": "FTO searches and patent landscaping before you develop or launch a product, especially for generic and biosimilar launches."},
+    {"label": "Oppositions and challenges:", "text": "pre-grant and post-grant oppositions against weak drug patents, and defence of your own."},
+    {"label": "Drug name trademarks:", "text": "clearing and registering brand names, with checks for names that look or sound like existing medicines."},
+    {"label": "Regulatory IP coordination:", "text": "aligning patent strategy, data and brand filings with your drug approval timelines."},
+    {"label": "Licensing and transactions:", "text": "licences, technology transfer, co-development and contract manufacturing agreements."},
+    {"label": "Litigation:", "text": "patent and trademark infringement actions in the pharmaceutical sector."}
+  ], "bg-white") }}
+
+  {{ prose_section("Why Pharma IP Is Different", [
+    "Pharmaceutical patents are tested more closely than most. Many patent offices scrutinise new forms and new uses of known drugs, and generic manufacturers routinely challenge patents before launch. A drug patent strategy needs to plan for both from the first filing.",
+    "Drug names raise their own risk. A name that looks or sounds like another medicine can endanger patients, so trademark offices, regulators and courts examine pharmaceutical brand names with extra care."
+  ], [], "", "bg-slate-50") }}
+
+  {{ faq_section("Frequently Asked Questions", [
+    {"question": "What is Section 3(d)?", "answer": "It is a provision of India's Patents Act that bars patents on new forms of known substances unless they show significantly enhanced efficacy. It is one of the most important tests for pharmaceutical patents in India."},
+    {"question": "When should a generic manufacturer run a freedom-to-operate search?", "answer": "Before development begins, and again before launch. An early FTO search shows which patents stand in the way, and which may be open to challenge."}
+  ], "bg-white") }}
+{% endblock %}

@@ -15,6 +15,11 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Res
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+try:
+    from blog_data import BLOG_POSTS, get_blog_post
+except ImportError:
+    from website.blog_data import BLOG_POSTS, get_blog_post
+
 BASE_DIR = Path(__file__).resolve().parent
 BASE_URL = "https://www.auromaaassociates.com"
 DATA_DIR = BASE_DIR / "data"
@@ -240,6 +245,14 @@ ROUTE_METADATA = {
         "description": "Explore career opportunities for intellectual property advocates, patent agents, and trademark attorneys at Auromaa Associates.",
         "canonical": f"{BASE_URL}/careers",
     },
+    **{
+        f"/blog/{post['slug']}": {
+            "title": f"{post['title']} | Auromaa Associates Blog",
+            "description": post["meta_description"],
+            "canonical": f"{BASE_URL}/blog/{post['slug']}",
+        }
+        for post in BLOG_POSTS
+    },
 }
 
 SITEMAP_ENTRIES = [
@@ -276,6 +289,7 @@ SITEMAP_ENTRIES = [
     ("/privacy-policy", "yearly", "0.3"),
     ("/terms-of-use", "yearly", "0.3"),
     ("/careers", "monthly", "0.6"),
+    *[(f"/blog/{post['slug']}", "monthly", "0.7") for post in BLOG_POSTS],
 ]
 
 
@@ -455,7 +469,33 @@ async def news(request: Request):
 @app.get("/blog", response_class=HTMLResponse)
 async def blog(request: Request):
     """Render articles and legal insights page."""
-    return render_page(request, "pages/blog.html", "/blog", "blog")
+    return render_page(
+        request,
+        "pages/blog.html",
+        "/blog",
+        "blog",
+        extra_context={"blog_posts": BLOG_POSTS},
+    )
+
+
+@app.get("/blog/{slug}", response_class=HTMLResponse)
+async def blog_detail(request: Request, slug: str):
+    """Render an individual blog article page."""
+    post = get_blog_post(slug)
+    if post is None:
+        raise HTTPException(status_code=404, detail="Blog post not found")
+    route_key = f"/blog/{slug}"
+    return render_page(
+        request,
+        "pages/blog_detail.html",
+        route_key,
+        "blog",
+        extra_context={
+            "post": post,
+            "og_type": "article",
+            "og_image": f"{BASE_URL}{post['image']}",
+        },
+    )
 
 
 @app.get("/contact", response_class=HTMLResponse)

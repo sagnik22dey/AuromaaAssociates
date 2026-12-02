@@ -1,0 +1,43 @@
+{% extends "layouts/practice_area.html" %}
+{% from "partials/practice_macros.html" import services_section, prose_section, faq_section %}
+
+{% set active_practice = "ip-portfolio-audits" %}
+{% set hero_title = "IP Portfolio Audits" %}
+{% set lead_paragraphs = [
+  "Most businesses own more intellectual property than they realise, and protect less of it than they should. An IP audit gives you a clear, complete picture of what you own, what is at risk and what to do next. Auromaa Associates' IPR consultants review registered and unregistered IP across patents, trademarks, copyright, designs and trade secrets, in India and internationally."
+] %}
+
+{% set cta_heading = "Find Out What Your IP Is Worth Protecting" %}
+{% set cta_line = "Tell us about your business, and we will propose an IP audit scoped to your needs." %}
+{% set cta_buttons = [
+  {"label": "Book an IP Audit", "primary": true, "preselect": "IP Audit"},
+  {"label": "Send an Enquiry", "primary": false, "preselect": ""}
+] %}
+{% set cta_small_print = "This page gives general information and is not legal advice." %}
+
+{% block content %}
+  {{ services_section("What Our IP Audit Covers", [
+    {"label": "Identification:", "text": "listing every IP asset, including unregistered brands, software, content, designs and know-how."},
+    {"label": "Ownership check:", "text": "confirming the business, not a founder, employee or contractor, owns each right, with assignments in place."},
+    {"label": "Status review:", "text": "checking validity, renewal deadlines, lapsed rights and pending applications."},
+    {"label": "Gap analysis:", "text": "finding products, brands or markets that are not yet protected."},
+    {"label": "Risk review:", "text": "spotting conflicts with others' rights, and licences that limit how you can use your own IP."},
+    {"label": "Cost review:", "text": "identifying rights that cost money to maintain but no longer earn their place."}
+  ], "bg-white") }}
+
+  {{ prose_section("What You Receive", [
+    "A written IP audit report with a register of your IP assets, a list of risks ranked by priority, and a practical action plan with estimated costs. We can then handle the filings, renewals and agreements the audit recommends."
+  ], [], "", "bg-slate-50") }}
+
+  {{ prose_section("When to Run an IP Audit", [], [
+    {"label": "", "text": "Before raising investment, a merger or a sale."},
+    {"label": "", "text": "Before launching a new product, brand or market."},
+    {"label": "", "text": "After rapid growth, a rebrand or a change of ownership."},
+    {"label": "", "text": "Every few years, as part of good IP portfolio management."}
+  ], "", "bg-white") }}
+
+  {{ faq_section("Frequently Asked Questions", [
+    {"question": "What is an IP audit?", "answer": "A structured review of a business's intellectual property: what it owns, whether it is protected, and how it is being used."},
+    {"question": "How long does an IP audit take?", "answer": "It depends on the size of the portfolio. We agree the scope and timeline with you before we start."}
+  ], "bg-slate-50") }}
+{% endblock %}

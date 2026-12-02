@@ -1,0 +1,47 @@
+{% extends "layouts/practice_area.html" %}
+{% from "partials/practice_macros.html" import services_section, prose_section, faq_section %}
+
+{% set active_practice = "licensing-franchising" %}
+{% set hero_title = "Licensing, Franchising & Technology Transfer" %}
+{% set lead_paragraphs = [
+  "Your IP earns its value when others pay to use it. Auromaa Associates drafts and negotiates IP licensing, franchise and technology transfer agreements that let you grow through partners while keeping control of your brand, technology and know-how."
+] %}
+
+{% set cta_heading = "Discuss Your Agreement" %}
+{% set cta_line = "Tell us what you want to license, franchise or transfer, and we will explain your options." %}
+{% set cta_buttons = [
+  {"label": "Send an Enquiry", "primary": true, "preselect": "Licensing"},
+  {"label": "Request a Contract Review", "primary": false, "preselect": ""}
+] %}
+{% set cta_small_print = "This page gives general information and is not legal advice." %}
+
+{% block content %}
+  {{ services_section("Our Licensing Services", [
+    {"label": "Patent licensing:", "text": "exclusive and non-exclusive licences, cross-licences and royalty terms for patented technology."},
+    {"label": "Trademark licensing:", "text": "brand licences with quality control, so your name is used the way you intend."},
+    {"label": "Franchise agreements:", "text": "complete franchise documentation, from the franchise agreement itself to brand, territory and operations terms."},
+    {"label": "Technology transfer agreements:", "text": "transferring know-how, processes and technical documents between companies, universities and research institutions."},
+    {"label": "Copyright and software licences:", "text": "licences for software, content, music and creative work."},
+    {"label": "Confidentiality agreements:", "text": "NDAs and confidentiality terms to protect trade secrets during negotiations and beyond."},
+    {"label": "Recordals and compliance:", "text": "recording licences with the IP offices where required."}
+  ], "bg-white") }}
+
+  {{ prose_section("What a Good Licence Covers", [
+    "A strong licensing agreement answers the questions that cause disputes later:"
+  ], [
+    {"label": "Scope:", "text": "which rights, products and territories are covered, and whether the licence is exclusive."},
+    {"label": "Payment:", "text": "upfront fees, royalties, minimums and audit rights."},
+    {"label": "Quality control:", "text": "standards the licensee must meet to protect your brand."},
+    {"label": "Improvements:", "text": "who owns developments made during the licence."},
+    {"label": "Exit:", "text": "how the agreement ends, and what happens to stock, know-how and confidential information afterwards."}
+  ], "", "bg-slate-50") }}
+
+  {{ prose_section("Who We Work With", [
+    "We act for both sides: brand owners expanding through franchising, technology companies licensing out their patents, universities commercialising research, and businesses licensing in technology they need. Knowing both positions helps us negotiate terms that work in practice."
+  ], [], "", "bg-white") }}
+
+  {{ faq_section("Frequently Asked Questions", [
+    {"question": "What is the difference between a licence and an assignment?", "answer": "A licence lets someone use your IP while you keep ownership. An assignment transfers ownership permanently."},
+    {"question": "Do I need an NDA before discussing my technology?", "answer": "Yes. Sign a confidentiality agreement before you share anything that is not public, especially unpublished inventions, which could lose patentability if disclosed."}
+  ], "bg-slate-50") }}
+{% endblock %}
