@@ -61,7 +61,18 @@
         </div>
       </div>
       <a class="nav-link {% if active_page == 'ipr-abstract' %}active{% endif %}" href="/ipr-abstract">IPR Abstract</a>
-      <a class="nav-link {% if active_page == 'faq' %}active{% endif %}" href="/faq">FAQ</a>
+      <div class="relative group">
+        <a class="nav-link {% if active_page == 'faq' %}active{% endif %} flex items-center gap-1" href="/faq">
+          FAQ
+          <span class="material-symbols-outlined text-xs" style="font-size:14px">expand_more</span>
+        </a>
+        <div class="absolute top-full left-0 mt-1 w-52 bg-navy-950 border border-slate-800 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-2">
+          <a class="dropdown-link hover:text-gold-400 hover:bg-navy-900" href="/faq/designs">Designs</a>
+          <a class="dropdown-link hover:text-gold-400 hover:bg-navy-900" href="/faq/trademarks">Trademarks</a>
+          <a class="dropdown-link hover:text-gold-400 hover:bg-navy-900" href="/faq/copyrights">Copyrights</a>
+          <a class="dropdown-link hover:text-gold-400 hover:bg-navy-900" href="/faq/patents">Patents</a>
+        </div>
+      </div>
       <a class="nav-link {% if active_page == 'blog' %}active{% endif %}" href="/blog">Blog</a>
       <a class="nav-link {% if active_page == 'contact' %}active{% endif %}" href="/contact">Contact</a>
     </div>
@@ -92,7 +103,13 @@
     </div>
     <a class="mobile-nav-link" href="/practice-areas">Practice Areas</a>
     <a class="mobile-nav-link" href="/ipr-abstract">IPR Abstract</a>
-    <a class="mobile-nav-link" href="/faq">FAQ</a>
+    <div class="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gold-400">FAQ</div>
+    <div class="pl-4 space-y-1">
+      <a class="mobile-nav-link text-sm py-1.5" href="/faq/designs">Designs</a>
+      <a class="mobile-nav-link text-sm py-1.5" href="/faq/trademarks">Trademarks</a>
+      <a class="mobile-nav-link text-sm py-1.5" href="/faq/copyrights">Copyrights</a>
+      <a class="mobile-nav-link text-sm py-1.5" href="/faq/patents">Patents</a>
+    </div>
     <a class="mobile-nav-link" href="/blog">Blog</a>
     <a class="mobile-nav-link" href="/contact">Contact</a>
   </div>

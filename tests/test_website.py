@@ -19,6 +19,7 @@ if str(WEBSITE_DIR) not in sys.path:
 
 from main import app
 from blog_data import BLOG_POSTS
+from faq_data import FAQ_SECTIONS
 
 HTML_ROUTES = [
     "/",
@@ -47,6 +48,10 @@ HTML_ROUTES = [
     "/practice-areas/foreign-associate-desk",
     "/ipr-abstract",
     "/faq",
+    "/faq/designs",
+    "/faq/trademarks",
+    "/faq/copyrights",
+    "/faq/patents",
     "/news",
     "/blog",
     *[f"/blog/{post['slug']}" for post in BLOG_POSTS],
@@ -646,6 +651,63 @@ async def test_blog_listing_and_detail_pages(client: AsyncClient):
 
     missing_res = await client.get("/blog/non-existent-article")
     assert missing_res.status_code == 404
+
+
+@pytest.mark.anyio
+async def test_faq_nav_dropdown_and_tabbed_content(client: AsyncClient):
+    """Verify FAQ navigation dropdown links, tabbed sections, questions, CTAs, and category routes."""
+    home_res = await client.get("/")
+    assert home_res.status_code == 200
+    home_soup = BeautifulSoup(home_res.text, "html.parser")
+    nav = home_soup.find("nav", attrs={"id": "main-nav"})
+    assert nav is not None
+
+    for slug, label in [
+        ("designs", "Designs"),
+        ("trademarks", "Trademarks"),
+        ("copyrights", "Copyrights"),
+        ("patents", "Patents"),
+    ]:
+        nav_link = nav.find("a", attrs={"href": f"/faq/{slug}"})
+        assert nav_link is not None, f"Missing /faq/{slug} link in navigation"
+        assert label in nav_link.get_text(strip=True)
+
+    faq_res = await client.get("/faq")
+    assert faq_res.status_code == 200
+    assert "Return to Home" not in faq_res.text
+    soup = BeautifulSoup(faq_res.text, "html.parser")
+    h1 = soup.find("h1")
+    assert h1 is not None and h1.get_text(strip=True) == "Frequently Asked Questions"
+
+    tabs = soup.find_all("button", attrs={"role": "tab"})
+    assert len(tabs) == 4
+    assert [t.get_text(strip=True) for t in tabs] == ["Designs", "Trademarks", "Copyrights", "Patents"]
+
+    for section in FAQ_SECTIONS:
+        panel = soup.find("section", attrs={"id": f"faq-panel-{section['slug']}"})
+        assert panel is not None, f"Missing panel for {section['slug']}"
+        panel_text = panel.get_text()
+        assert section["heading"] in panel_text
+        assert section["intro"] in panel_text
+        assert section["cta_prompt"] in panel_text
+        cta_link = panel.find("a", attrs={"href": section["cta_url"]})
+        assert cta_link is not None
+        assert section["cta_label"] in cta_link.get_text(strip=True)
+        for item in section["items"]:
+            assert item["question"] in panel_text
+
+        cat_res = await client.get(f"/faq/{section['slug']}")
+        assert cat_res.status_code == 200
+        cat_soup = BeautifulSoup(cat_res.text, "html.parser")
+        active_tab = cat_soup.find("button", attrs={"id": f"faq-tab-{section['slug']}"})
+        assert active_tab is not None
+        assert active_tab.get("aria-selected") == "true"
+        active_panel = cat_soup.find("section", attrs={"id": f"faq-panel-{section['slug']}"})
+        assert active_panel is not None
+        assert "hidden" not in active_panel.get("class", [])
+
+    missing_faq = await client.get("/faq/unknown-category")
+    assert missing_faq.status_code == 404
 
 
 

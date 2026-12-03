@@ -319,10 +319,102 @@ function initMobileMenu() {
   });
 }
 
+function initFaq() {
+  const tabButtons = document.querySelectorAll("[data-faq-tab]");
+  const tabPanels = document.querySelectorAll("[data-faq-panel]");
+  if (!tabButtons.length || !tabPanels.length) return;
+
+  const breadcrumbCurrent = document.getElementById("faq-breadcrumb-current");
+
+  function activateTab(slug, updateHistory) {
+    tabButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-faq-tab") === slug;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.classList.toggle("text-gold-400", active);
+      btn.classList.toggle("border-gold-400", active);
+      btn.classList.toggle("text-slate-300", !active);
+      btn.classList.toggle("border-transparent", !active);
+      if (active && breadcrumbCurrent) {
+        breadcrumbCurrent.textContent = btn.getAttribute("data-faq-label") || slug;
+      }
+    });
+
+    tabPanels.forEach((panel) => {
+      const active = panel.getAttribute("data-faq-panel") === slug;
+      panel.classList.toggle("hidden", !active);
+    });
+
+    if (updateHistory && window.history && window.history.replaceState) {
+      const currentPath = window.location.pathname.replace(/\/+$/, "");
+      if (currentPath === "/faq" || currentPath.startsWith("/faq/")) {
+        window.history.replaceState(null, "", "/faq/" + slug);
+      }
+    }
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = btn.getAttribute("data-faq-tab");
+      if (slug) {
+        activateTab(slug, true);
+      }
+    });
+  });
+
+  const hashSlug = window.location.hash ? window.location.hash.slice(1).toLowerCase() : "";
+  if (hashSlug && document.querySelector(`[data-faq-tab="${hashSlug}"]`)) {
+    activateTab(hashSlug, false);
+  }
+
+  document.querySelectorAll("[data-faq-trigger]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".faq-item");
+      const answer = item ? item.querySelector("[data-faq-answer]") : null;
+      const icon = trigger.querySelector("[data-faq-icon]");
+      if (!answer) return;
+
+      const isExpanded = trigger.getAttribute("aria-expanded") === "true";
+      trigger.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+      answer.classList.toggle("hidden", isExpanded);
+      if (icon) {
+        icon.classList.toggle("rotate-180", !isExpanded);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-faq-toggle-all]").forEach((toggleBtn) => {
+    toggleBtn.addEventListener("click", () => {
+      const slug = toggleBtn.getAttribute("data-faq-toggle-all");
+      const panel = document.querySelector(`[data-faq-panel="${slug}"]`);
+      if (!panel) return;
+
+      const triggers = panel.querySelectorAll("[data-faq-trigger]");
+      const anyCollapsed = Array.from(triggers).some(
+        (t) => t.getAttribute("aria-expanded") !== "true"
+      );
+
+      triggers.forEach((trigger) => {
+        const item = trigger.closest(".faq-item");
+        const answer = item ? item.querySelector("[data-faq-answer]") : null;
+        const icon = trigger.querySelector("[data-faq-icon]");
+        trigger.setAttribute("aria-expanded", anyCollapsed ? "true" : "false");
+        if (answer) answer.classList.toggle("hidden", !anyCollapsed);
+        if (icon) icon.classList.toggle("rotate-180", anyCollapsed);
+      });
+
+      const labelEl = toggleBtn.querySelector("[data-toggle-label]");
+      if (labelEl) {
+        labelEl.textContent = anyCollapsed ? "Collapse All" : "Expand All";
+      }
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initDisclaimer();
   initSlider();
   initCallbackModal();
   initEnquiryForm();
   initMobileMenu();
+  initFaq();
 });

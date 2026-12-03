@@ -17,8 +17,10 @@ from fastapi.templating import Jinja2Templates
 
 try:
     from blog_data import BLOG_POSTS, get_blog_post
+    from faq_data import FAQ_SECTIONS, get_faq_section
 except ImportError:
     from website.blog_data import BLOG_POSTS, get_blog_post
+    from website.faq_data import FAQ_SECTIONS, get_faq_section
 
 BASE_DIR = Path(__file__).resolve().parent
 BASE_URL = "https://www.auromaaassociates.com"
@@ -207,8 +209,28 @@ ROUTE_METADATA = {
     },
     "/faq": {
         "title": "Frequently Asked Questions on IP Law | Auromaa Associates",
-        "description": "Clear answers to common questions regarding trademark registration, patent timelines, copyright protection, and IP enforcement in India.",
+        "description": "Clear answers to common questions regarding industrial designs, trademarks, copyright protection, and patent registration in India and internationally.",
         "canonical": f"{BASE_URL}/faq",
+    },
+    "/faq/designs": {
+        "title": "Industrial Design FAQs | Auromaa Associates",
+        "description": "Answers to common questions about industrial design registration, novelty, duration, and enforcement in India and internationally.",
+        "canonical": f"{BASE_URL}/faq/designs",
+    },
+    "/faq/trademarks": {
+        "title": "Trademark FAQs | Auromaa Associates",
+        "description": "Answers to common questions about trademark registration, Madrid Protocol protection, renewals, and brand enforcement in India and internationally.",
+        "canonical": f"{BASE_URL}/faq/trademarks",
+    },
+    "/faq/copyrights": {
+        "title": "Copyright FAQs | Auromaa Associates",
+        "description": "Answers to common questions about copyright protection, registration, software works, and ownership in India and internationally.",
+        "canonical": f"{BASE_URL}/faq/copyrights",
+    },
+    "/faq/patents": {
+        "title": "Patent FAQs | Auromaa Associates",
+        "description": "Answers to common questions about patentability, provisional applications, PCT filings, and patent registration in India and internationally.",
+        "canonical": f"{BASE_URL}/faq/patents",
     },
     "/news": {
         "title": "IP Law News & Regulatory Updates | Auromaa Associates",
@@ -282,6 +304,10 @@ SITEMAP_ENTRIES = [
     ("/practice-areas/foreign-associate-desk", "monthly", "0.8"),
     ("/ipr-abstract", "monthly", "0.7"),
     ("/faq", "monthly", "0.6"),
+    ("/faq/designs", "monthly", "0.6"),
+    ("/faq/trademarks", "monthly", "0.6"),
+    ("/faq/copyrights", "monthly", "0.6"),
+    ("/faq/patents", "monthly", "0.6"),
     ("/news", "weekly", "0.7"),
     ("/blog", "weekly", "0.7"),
     ("/contact", "monthly", "0.8"),
@@ -457,7 +483,39 @@ async def ipr_abstract(request: Request):
 @app.get("/faq", response_class=HTMLResponse)
 async def faq(request: Request):
     """Render frequently asked questions page."""
-    return render_page(request, "pages/faq.html", "/faq", "faq")
+    return render_page(
+        request,
+        "pages/faq.html",
+        "/faq",
+        "faq",
+        extra_context={
+            "faq_sections": FAQ_SECTIONS,
+            "active_tab": "designs",
+            "active_section": FAQ_SECTIONS[0],
+            "is_category_route": False,
+        },
+    )
+
+
+@app.get("/faq/{tab_slug}", response_class=HTMLResponse)
+async def faq_category(request: Request, tab_slug: str):
+    """Render frequently asked questions page pre-selected to a specific IP category tab."""
+    section = get_faq_section(tab_slug)
+    if section is None:
+        raise HTTPException(status_code=404, detail="FAQ category not found")
+    route_key = f"/faq/{tab_slug}"
+    return render_page(
+        request,
+        "pages/faq.html",
+        route_key,
+        "faq",
+        extra_context={
+            "faq_sections": FAQ_SECTIONS,
+            "active_tab": tab_slug,
+            "active_section": section,
+            "is_category_route": True,
+        },
+    )
 
 
 @app.get("/news", response_class=HTMLResponse)
