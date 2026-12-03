@@ -4,7 +4,7 @@ FAQ_SECTIONS = [
     {
         "slug": "designs",
         "label": "Designs",
-        "heading": "Design FAQs",
+        "heading": "Design",
         "intro": "Answers to common questions about industrial design registration in India and internationally.",
         "cta_prompt": "Need help registering a design?",
         "cta_label": "Talk to Our Design Team",
@@ -95,7 +95,7 @@ FAQ_SECTIONS = [
     {
         "slug": "trademarks",
         "label": "Trademarks",
-        "heading": "Trademark FAQs",
+        "heading": "Trademark",
         "intro": "Answers to common questions about trademarks and trademark registration in India and internationally.",
         "cta_prompt": "Want to register your brand?",
         "cta_label": "Talk to a Trademark Lawyer",
@@ -176,7 +176,7 @@ FAQ_SECTIONS = [
     {
         "slug": "copyrights",
         "label": "Copyrights",
-        "heading": "Copyright FAQs",
+        "heading": "Copyright",
         "intro": "Answers to common questions about copyright protection and registration in India and internationally.",
         "cta_prompt": "Need to register or enforce your copyright?",
         "cta_label": "Talk to a Copyright Lawyer",
@@ -240,7 +240,7 @@ FAQ_SECTIONS = [
     {
         "slug": "patents",
         "label": "Patents",
-        "heading": "Patent FAQs",
+        "heading": "Patent",
         "intro": "Answers to common questions about patents and patent filing in India and internationally.",
         "cta_prompt": "Have an invention to protect?",
         "cta_label": "Talk to Our Patent Team",
