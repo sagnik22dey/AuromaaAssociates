@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bg-background text-on-surface antialiased">
+
+  {% include "partials/disclaimer_modal.html" %}
+  {% include "partials/callback_modal.html" %}
+  {% include "partials/topbar.html" %}
+  {% set active_page = "ipr-abstract" %}
+  {% include "partials/nav.html" %}
+
+  <section class="relative bg-navy-950 text-white py-20 px-6 lg:px-12 border-b border-slate-800 overflow-hidden">
+    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(rgba(212, 175, 55, 0.4) 1px, transparent 1px); background-size: 32px 32px;"></div>
+    <div class="max-w-[1280px] mx-auto relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center space-x-2 border border-gold-500/40 px-3.5 py-1.5 rounded-full bg-navy-900/60 backdrop-blur-sm mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span class="font-nav text-[11px] font-semibold text-gold-400 uppercase tracking-widest">Legal Resources</span>
+        </div>
+        <h1 class="font-headline text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-6 tracking-tight leading-tight">
+          IPR Abstract
+        </h1>
+        <p class="font-body text-lg text-slate-300 max-w-2xl leading-relaxed font-light">
+          A practical primer on Intellectual Property Rights in India—covering core IP categories, governing statutes, registration and enforcement procedures, business checklists, and essential legal terminology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky top-[73px] z-30 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 px-6 lg:px-12 py-3 overflow-x-auto">
+    <div class="max-w-[1280px] mx-auto flex items-center space-x-8 text-xs font-nav font-semibold uppercase tracking-wider text-slate-300 shrink-0 whitespace-nowrap">
+      <a class="hover:text-gold-400 transition-colors" href="#core-primer">1. Core IPR Primer</a>
+      <a class="hover:text-gold-400 transition-colors" href="#statutory-guide">2. Statutory Guide</a>
+      <a class="hover:text-gold-400 transition-colors" href="#procedural-overviews">3. Procedures</a>
+      <a class="hover:text-gold-400 transition-colors" href="#checklists">4. Checklists</a>
+      <a class="hover:text-gold-400 transition-colors" href="#glossary">5. Glossary</a>
+    </div>
+  </div>
+
+  <section class="py-20 bg-white text-slate-900" id="core-primer">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold-500 font-nav text-[11px] font-bold uppercase tracking-widest block mb-2">Section 01</span>
+        <h2 class="font-headline text-3xl font-semibold text-navy-950">Core IPR Primer (The &ldquo;IPR Abstract&rdquo;)</h2>
+        <div class="w-16 h-1 bg-gold-500 mt-4 rounded"></div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 lg:p-10 mb-12">
+        <h3 class="font-headline text-2xl font-bold text-navy-950 mb-4">Understanding Intellectual Property Rights (IPR)</h3>
+        <p class="font-body text-base text-slate-700 leading-relaxed">
+          Intellectual Property Rights are exclusive legal rights granted to creators, inventors, and businesses over original creations of the mind. In a competitive commercial landscape, IP transforms intangible ideas, brand reputation, and technical innovations into enforceable business assets. Protecting these rights prevents unauthorized copying, builds market trust, and creates opportunities for licensing and commercial growth.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for item in [
+          {"icon": "verified", "title": "Trademarks", "desc": "Protect brand names, logos, taglines, packaging, and sounds that distinguish your goods or services from competitors."},
+          {"icon": "lightbulb", "title": "Patents", "desc": "Protect novel, non-obvious technical inventions, products, and industrial processes with commercial utility."},
+          {"icon": "copyright", "title": "Copyrights", "desc": "Protect original literary, artistic, musical, and dramatic works, as well as software code, films, and sound recordings."},
+          {"icon": "architecture", "title": "Industrial Designs", "desc": "Protect the unique visual appearance, shape, pattern, or configuration of an article—not its technical function."},
+          {"icon": "public", "title": "Geographical Indications (GIs)", "desc": "Identify agricultural, natural, or manufactured goods originating from a specific region with qualities tied to that origin."},
+          {"icon": "lock", "title": "Trade Secrets", "desc": "Protect confidential commercial information, formulas, client lists, and proprietary processes through non-disclosure agreements and internal controls."}
+        ] %}
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-gold-500 transition-all">
+          <div class="w-11 h-11 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-xl">{{ item.icon }}</span>
+          </div>
+          <h3 class="font-headline text-lg font-bold text-navy-950 mb-2">{{ item.title }}</h3>
+          <p class="font-body text-sm text-slate-600 leading-relaxed">{{ item.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-slate-50 border-t border-b border-slate-200" id="statutory-guide">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold-500 font-nav text-[11px] font-bold uppercase tracking-widest block mb-2">Section 02</span>
+        <h2 class="font-headline text-3xl font-semibold text-navy-950">Quick-Reference Statutory Guide</h2>
+        <div class="w-16 h-1 bg-gold-500 mt-4 rounded"></div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-navy-950 text-white font-nav text-xs uppercase tracking-wider">
+                <th class="py-4 px-6">IP Category</th>
+                <th class="py-4 px-6">Governing Indian Statute</th>
+                <th class="py-4 px-6">What It Protects</th>
+                <th class="py-4 px-6">Term of Protection</th>
+                <th class="py-4 px-6">Renewal / Maintenance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-body text-sm text-slate-700">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-6 font-semibold text-navy-950">Trademark</td>
+                <td class="py-4 px-6">Trade Marks Act, 1999</td>
+                <td class="py-4 px-6">Brand names, logos, slogans, trade dress</td>
+                <td class="py-4 px-6">10 years from filing date</td>
+                <td class="py-4 px-6">Renewable indefinitely every 10 years</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-6 font-semibold text-navy-950">Patent</td>
+                <td class="py-4 px-6">Patents Act, 1970</td>
+                <td class="py-4 px-6">New inventions, machines, chemical formulas, processes</td>
+                <td class="py-4 px-6">20 years from filing date</td>
+                <td class="py-4 px-6">Annual renewal fees required after 2nd year</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-6 font-semibold text-navy-950">Copyright</td>
+                <td class="py-4 px-6">Copyright Act, 1957</td>
+                <td class="py-4 px-6">Books, music, art, software, films, content</td>
+                <td class="py-4 px-6">Author's lifetime + 60 years (60 years for films/records)</td>
+                <td class="py-4 px-6">No renewal required during valid term</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-6 font-semibold text-navy-950">Industrial Design</td>
+                <td class="py-4 px-6">Designs Act, 2000</td>
+                <td class="py-4 px-6">Aesthetic shape, surface pattern, configuration</td>
+                <td class="py-4 px-6">10 years initially</td>
+                <td class="py-4 px-6">Extendable once for an additional 5 years (15 total)</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-6 font-semibold text-navy-950">Geographical Indication</td>
+                <td class="py-4 px-6">GI of Goods (Registration &amp; Protection) Act, 1999</td>
+                <td class="py-4 px-6">Region-specific products (e.g., Darjeeling Tea)</td>
+                <td class="py-4 px-6">10 years from registration</td>
+                <td class="py-4 px-6">Renewable every 10 years</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white text-slate-900" id="procedural-overviews">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold-500 font-nav text-[11px] font-bold uppercase tracking-widest block mb-2">Section 03</span>
+        <h2 class="font-headline text-3xl font-semibold text-navy-950">Step-by-Step Procedural Overviews</h2>
+        <div class="w-16 h-1 bg-gold-500 mt-4 rounded"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+          <h3 class="font-headline text-2xl font-bold text-navy-950 mb-6">A. Trademark Registration Process in India</h3>
+          <ol class="space-y-5">
+            {% for step in [
+              {"num": "1", "title": "Clearance Search", "desc": "Conduct a public search on the IP India portal to ensure your proposed mark does not conflict with existing registrations."},
+              {"num": "2", "title": "Application Filing", "desc": "File Form TM-A under the relevant NICE classification class(es); once filed, you may use the ™ symbol."},
+              {"num": "3", "title": "Examination", "desc": "The Trademark Registry reviews the application and issues an Examination Report if formal or substantive objections arise."},
+              {"num": "4", "title": "Reply & Hearing", "desc": "File a written response within 30 days of receiving the report, followed by a show-cause hearing if required."},
+              {"num": "5", "title": "Journal Publication", "desc": "Accepted marks are published in the Trade Marks Journal for 4 months, opening a window for third-party opposition."},
+              {"num": "6", "title": "Registration", "desc": "If no opposition is filed (or once an opposition is resolved in your favor), the Registration Certificate is issued and you may use the ® symbol."}
+            ] %}
+            <li class="flex items-start gap-4">
+              <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 font-nav text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{{ step.num }}</span>
+              <div>
+                <p class="font-body text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-navy-950">{{ step.title }}:</strong> {{ step.desc }}
+                </p>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+          <h3 class="font-headline text-2xl font-bold text-navy-950 mb-6">B. How an IP Infringement Dispute Moves to Court</h3>
+          <ol class="space-y-5">
+            {% for step in [
+              {"num": "1", "title": "Evidence Documentation", "desc": "Collect dated proof of your prior rights alongside physical samples, screenshots, or invoices showing unauthorized use."},
+              {"num": "2", "title": "Cease-and-Desist Notice", "desc": "Issue a formal legal notice demanding the infringing party stop unauthorized use, withdraw goods, or enter settlement talks."},
+              {"num": "3", "title": "Pre-Institution Mediation", "desc": "Under the Commercial Courts Act, 2015, attempt mandatory mediation unless urgent interim relief (such as an immediate injunction) is needed."},
+              {"num": "4", "title": "Filing a Commercial Suit", "desc": "File a plaint before the appropriate Commercial Court or High Court seeking injunctions, damages, and delivery up of infringing goods."},
+              {"num": "5", "title": "Interim Relief & Trial", "desc": "Seek an urgent ad-interim injunction or Local Commissioner raid to freeze infringing stock while the suit proceeds through evidence and final judgment."}
+            ] %}
+            <li class="flex items-start gap-4">
+              <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 font-nav text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{{ step.num }}</span>
+              <div>
+                <p class="font-body text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-navy-950">{{ step.title }}:</strong> {{ step.desc }}
+                </p>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-slate-50 border-t border-b border-slate-200" id="checklists">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold-500 font-nav text-[11px] font-bold uppercase tracking-widest block mb-2">Section 04</span>
+        <h2 class="font-headline text-3xl font-semibold text-navy-950">Practical Checklists for Businesses &amp; Creators</h2>
+        <div class="w-16 h-1 bg-gold-500 mt-4 rounded"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+          <h3 class="font-headline text-2xl font-bold text-navy-950 mb-6">Startup IP Audit Checklist</h3>
+          <ul class="space-y-4">
+            {% for item in [
+              {"title": "Brand Clearance", "desc": "Confirm your company name, brand logo, and domain names do not infringe existing trademarks."},
+              {"title": "Ownership Assignment", "desc": "Ensure founders, employees, and freelance designers/developers have signed written IP assignment agreements transferring rights to the company."},
+              {"title": "Confidentiality Controls", "desc": "Execute Non-Disclosure Agreements (NDAs) before pitching investors, vendors, or manufacturing partners."},
+              {"title": "Filing Priority", "desc": "File patent applications before any public disclosure, launch, or publication to preserve novelty."}
+            ] %}
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-gold-500 text-xl shrink-0 mt-0.5">check_circle</span>
+              <p class="font-body text-sm text-slate-700 leading-relaxed">
+                <strong class="text-navy-950">{{ item.title }}:</strong> {{ item.desc }}
+              </p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+          <h3 class="font-headline text-2xl font-bold text-navy-950 mb-6">Pre-Enforcement Checklist (Before Sending a Legal Notice)</h3>
+          <ul class="space-y-4">
+            {% for item in [
+              {"title": "Registration Certificates", "desc": "Gather valid trademark, copyright, design, or patent certificates (or proof of prior continuous commercial use)."},
+              {"title": "Proof of Infringement", "desc": "Secure timestamped screenshots, URLs, product packaging, or purchase receipts from the infringing party."},
+              {"title": "Timeline Verification", "desc": "Verify when the infringing activity began to assess limitation periods and urgency for interim court relief."}
+            ] %}
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-gold-500 text-xl shrink-0 mt-0.5">check_circle</span>
+              <p class="font-body text-sm text-slate-700 leading-relaxed">
+                <strong class="text-navy-950">{{ item.title }}:</strong> {{ item.desc }}
+              </p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white text-slate-900" id="glossary">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold-500 font-nav text-[11px] font-bold uppercase tracking-widest block mb-2">Section 05</span>
+        <h2 class="font-headline text-3xl font-semibold text-navy-950">Glossary of Essential IP Terms</h2>
+        <div class="w-16 h-1 bg-gold-500 mt-4 rounded"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for term in [
+          {"title": "Infringement vs. Passing Off", "desc": "Infringement is a statutory remedy for the unauthorized use of a registered IP right. Passing off is a common-law remedy protecting unregistered brand goodwill when someone misrepresents their goods or services as yours."},
+          {"title": "Interim Injunction", "desc": "A temporary court order restraining a party from continuing alleged infringement until the lawsuit is finally decided."},
+          {"title": "Prior Art", "desc": "Any public knowledge, patent, publication, or product existing before a patent's filing date that may challenge its novelty."},
+          {"title": "Opposition vs. Rectification", "desc": "Opposition challenges a trademark application before it is registered (within 4 months of journal publication). Rectification seeks to cancel or modify a mark after it is already on the register."},
+          {"title": "Local Commissioner (Anton Piller Order)", "desc": "A court-appointed officer authorized to visit an infringer's premises without prior warning to inspect, inventory, and seal counterfeit goods as evidence."},
+          {"title": "Royalty & Licensing", "desc": "A contractual arrangement where an IP owner (licensor) permits another party (licensee) to use the IP under defined commercial terms in exchange for fees or royalties."}
+        ] %}
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+          <h3 class="font-headline text-lg font-bold text-navy-950 mb-2">{{ term.title }}</h3>
+          <p class="font-body text-sm text-slate-600 leading-relaxed">{{ term.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-navy-950 text-white border-t border-slate-800">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <span class="text-gold-400 font-nav text-[11px] font-bold uppercase tracking-widest block mb-3">Legal Counsel</span>
+        <h2 class="font-headline text-3xl md:text-4xl font-semibold text-white mb-4">
+          Need Clarity on Your Intellectual Property Rights?
+        </h2>
+        <p class="font-body text-base text-slate-300 leading-relaxed mb-8">
+          Every creative work, invention, and brand carries distinct statutory requirements. For specific legal analysis regarding registration, portfolio management, or dispute resolution, connect with our team.
+        </p>
+        <a class="inline-flex items-center justify-center space-x-2 bg-gold-500 hover:bg-gold-400 text-navy-950 px-7 py-4 rounded-lg font-nav text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95" href="/#enquiry">
+          <span>Speak to an IP Lawyer</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html" %}
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
