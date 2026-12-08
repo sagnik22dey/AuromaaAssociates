@@ -209,7 +209,7 @@ ROUTE_METADATA = {
     },
     "/faq": {
         "title": "Frequently Asked Questions on IP Law | Auromaa Associates",
-        "description": "Clear answers to common questions regarding industrial designs, trademarks, copyright protection, and patent registration in India and internationally.",
+        "description": "Clear answers to common questions across Indian and international intellectual property law, filings, protection, and transactions.",
         "canonical": f"{BASE_URL}/faq",
     },
     "/faq/designs": {
@@ -231,6 +231,46 @@ ROUTE_METADATA = {
         "title": "Patent FAQs | Auromaa Associates",
         "description": "Answers to common questions about patentability, provisional applications, PCT filings, and patent registration in India and internationally.",
         "canonical": f"{BASE_URL}/faq/patents",
+    },
+    "/faq/geographical-indications": {
+        "title": "Geographical Indications | Auromaa Associates",
+        "description": "Answers to common questions about geographical indications, registered proprietors, authorised users, and GI registration in India.",
+        "canonical": f"{BASE_URL}/faq/geographical-indications",
+    },
+    "/faq/plant-varieties": {
+        "title": "Plant Varieties & Farmers' Rights | Auromaa Associates",
+        "description": "Answers to common questions about plant variety registration, DUS testing, and farmers' rights under Indian law.",
+        "canonical": f"{BASE_URL}/faq/plant-varieties",
+    },
+    "/faq/semiconductor-ic-layout": {
+        "title": "Semiconductor IC Layout Designs | Auromaa Associates",
+        "description": "Answers to common questions about semiconductor integrated circuit layout-design registration, term, and protection in India.",
+        "canonical": f"{BASE_URL}/faq/semiconductor-ic-layout",
+    },
+    "/faq/startup-msme": {
+        "title": "Startup & MSME IP Filings | Auromaa Associates",
+        "description": "Answers to common questions about IP filings, fee concessions, expedited examination, and SIPP support for startups and MSMEs.",
+        "canonical": f"{BASE_URL}/faq/startup-msme",
+    },
+    "/faq/pharmaceutical-ip": {
+        "title": "Pharmaceutical IP & Regulatory | Auromaa Associates",
+        "description": "Answers to common questions about pharmaceutical patents, Section 3(d), FTO analysis, Bolar exemption, and regulatory approvals.",
+        "canonical": f"{BASE_URL}/faq/pharmaceutical-ip",
+    },
+    "/faq/insolvency-transactions": {
+        "title": "IP in Insolvency & Transactions | Auromaa Associates",
+        "description": "Answers to common questions about intellectual property in corporate insolvency, liquidation, due diligence, acquisitions, and collateral.",
+        "canonical": f"{BASE_URL}/faq/insolvency-transactions",
+    },
+    "/faq/licensing-franchising": {
+        "title": "Licensing, Franchising & Technology Transfer | Auromaa Associates",
+        "description": "Answers to common questions about IP licensing, royalties, franchising agreements, and technology transfer in India.",
+        "canonical": f"{BASE_URL}/faq/licensing-franchising",
+    },
+    "/faq/ip-portfolio-audits": {
+        "title": "IP Portfolio Audits | Auromaa Associates",
+        "description": "Answers to common questions about IP portfolio audits, asset inventories, ownership gaps, and FTO distinctions.",
+        "canonical": f"{BASE_URL}/faq/ip-portfolio-audits",
     },
     "/news": {
         "title": "IP Law News & Regulatory Updates | Auromaa Associates",
@@ -308,6 +348,14 @@ SITEMAP_ENTRIES = [
     ("/faq/trademarks", "monthly", "0.6"),
     ("/faq/copyrights", "monthly", "0.6"),
     ("/faq/patents", "monthly", "0.6"),
+    ("/faq/geographical-indications", "monthly", "0.6"),
+    ("/faq/plant-varieties", "monthly", "0.6"),
+    ("/faq/semiconductor-ic-layout", "monthly", "0.6"),
+    ("/faq/startup-msme", "monthly", "0.6"),
+    ("/faq/pharmaceutical-ip", "monthly", "0.6"),
+    ("/faq/insolvency-transactions", "monthly", "0.6"),
+    ("/faq/licensing-franchising", "monthly", "0.6"),
+    ("/faq/ip-portfolio-audits", "monthly", "0.6"),
     ("/news", "weekly", "0.7"),
     ("/blog", "weekly", "0.7"),
     ("/contact", "monthly", "0.8"),
