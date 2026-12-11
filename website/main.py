@@ -177,6 +177,11 @@ ROUTE_METADATA = {
         "description": "Trademark, patent, and design filings for start-ups and MSMEs with fee concessions and strategic statutory protection.",
         "canonical": f"{BASE_URL}/practice-areas/startup-msme",
     },
+    "/practice-areas/ip-litigation": {
+        "title": "IP Litigation & Enforcement | Auromaa Associates",
+        "description": "Infringement and passing off actions, oppositions, cancellations, and appeals for patents, trademarks, copyright, and designs before IP offices and courts.",
+        "canonical": f"{BASE_URL}/practice-areas/ip-litigation",
+    },
     "/practice-areas/pharmaceutical-ip": {
         "title": "Pharmaceutical IP & Regulatory Counsel | Auromaa Associates",
         "description": "Patent filing, oppositions, Section 3(d) analysis, and regulatory advice for pharmaceutical and life-sciences companies in India.",
@@ -337,6 +342,7 @@ SITEMAP_ENTRIES = [
     ("/practice-areas/plant-varieties", "monthly", "0.8"),
     ("/practice-areas/semiconductor-ic-layout", "monthly", "0.8"),
     ("/practice-areas/startup-msme", "monthly", "0.8"),
+    ("/practice-areas/ip-litigation", "monthly", "0.8"),
     ("/practice-areas/pharmaceutical-ip", "monthly", "0.8"),
     ("/practice-areas/insolvency-transactions", "monthly", "0.8"),
     ("/practice-areas/licensing-franchising", "monthly", "0.8"),
