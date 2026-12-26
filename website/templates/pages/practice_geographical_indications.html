@@ -4,7 +4,7 @@
 {% set active_practice = "geographical-indications" %}
 {% set hero_title = "Geographical Indication (GI) Registration" %}
 {% set lead_paragraphs = [
-  "A geographical indication links a product to the place it comes from, and to the quality or reputation that place gives it. A GI tag stops producers outside the region from using the name. Auromaa Associates helps producer groups, cooperatives and authorities with GI tag registration in India and internationally, and protects registered GIs from misuse."
+  "A geographical indication links a product to the place it comes from, and to the community whose skill and tradition give it its quality or reputation. Darjeeling tea and Champagne are well-known examples. The geographical indication is registered by that community, usually through a producers' association, to protect its craft or product. An individual producer then needs a GI tag, by registering as an authorised user, to get the right to sell under the GI name. Auromaa Associates helps producer communities with GI registration and individual producers with GI tag registration, in India and internationally, and protects both from misuse."
 ] %}
 
 {% set cta_heading = "Protect Your Region's Product" %}
@@ -18,13 +18,13 @@
 {% block content %}
   {{ services_section("Our GI Services", [
     {"label": "Opinions and searches:", "text": "advice on whether your product qualifies, and novelty and availability searches."},
-    {"label": "GI tag registration:", "text": "preparing and filing domestic and foreign GI applications, and prosecuting them until registration."},
-    {"label": "Authorised users:", "text": "helping individual producers register to use an existing GI, where the law provides for it."},
+    {"label": "GI registration:", "text": "preparing and filing domestic and foreign geographical indication applications for producer communities and associations, and prosecuting them until registration."},
+    {"label": "GI tag registration for individual producers:", "text": "helping producers in the region obtain a GI tag by registering as authorised users of a registered GI, so they can sell under its name."},
     {"label": "Licensing:", "text": "drafting agreements for the use of GI-protected names."},
-    {"label": "Enforcement:", "text": "infringement analysis, legal notices and GI litigation against misuse of the name."}
+    {"label": "Enforcement:", "text": "infringement analysis, legal notices and GI litigation against misuse of the name, with a passing off suit advocate India-wide for unregistered GIs."}
   ], "bg-white") }}
 
-  {{ steps_section("How to Get a GI Tag", [
+  {{ steps_section("How a Geographical Indication Is Registered", [
     {"label": "Check eligibility.", "text": "The product must have qualities, a reputation or features linked to its place of origin."},
     {"label": "Form or identify the applicant.", "text": "Applications are usually filed by a producers' association, cooperative or public authority, not a single business."},
     {"label": "Prepare the application.", "text": "This includes the product's history, production method, the boundaries of the region and evidence of its link to that place."},
@@ -32,8 +32,15 @@
     {"label": "Registration.", "text": "Once registered, the GI appears on the official register, and producers can apply to become authorised users."}
   ], "", "bg-slate-50") }}
 
+  {{ steps_section("How to Get a GI Tag", [
+    {"label": "Confirm the GI is registered.", "text": "Check that a GI already covers your product and region."},
+    {"label": "Check you qualify.", "text": "You must produce the goods within the defined region and follow the standards set in the GI registration."},
+    {"label": "Apply as an authorised user.", "text": "File the application with evidence of where and how you produce the goods, usually supported by the GI's registered proprietor (the producers' association)."},
+    {"label": "Registration.", "text": "Once approved, you hold a GI tag and can use the GI name and logo to sell your products. The registration is renewable."}
+  ], "For an individual producer, artisan or business in the region:", "bg-white", "lg:grid-cols-2") }}
+
   {{ faq_section("Frequently Asked Questions", [
     {"question": "Where can I find a GI tag list?", "answer": "Each country's GI registry publishes a list of registered geographical indications. We can check whether your product, or a similar name, is already registered."},
-    {"question": "Can an individual business get a GI tag?", "answer": "Usually not on its own. A GI belongs to the producers of a region as a group, but an individual producer can often register as an authorised user of an existing GI."}
-  ], "bg-white") }}
+    {"question": "Can an individual business get a GI tag?", "answer": "Yes. The geographical indication itself is registered by the producer community, but an individual producer in the region gets a GI tag by registering as an authorised user, which gives the right to sell under the GI name."}
+  ], "bg-slate-50", "See all GI FAQs", "/faq/geographical-indications") }}
 {% endblock %}

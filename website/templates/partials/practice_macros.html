@@ -1,4 +1,4 @@
-{% macro services_section(heading, items, bg_class="bg-white") %}
+{% macro services_section(heading, items, bg_class="bg-white", closing="") %}
 <section class="py-16 md:py-20 {{ bg_class }} text-slate-900 border-b border-slate-200">
   <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
     <div class="max-w-3xl mb-10">
@@ -17,11 +17,14 @@
       </li>
       {% endfor %}
     </ul>
+    {% if closing %}
+    <p class="font-body text-base text-slate-700 leading-relaxed mt-8 max-w-4xl">{{ closing }}</p>
+    {% endif %}
   </div>
 </section>
 {% endmacro %}
 
-{% macro steps_section(heading, steps, intro="", bg_class="bg-slate-50") %}
+{% macro steps_section(heading, steps, intro="", bg_class="bg-slate-50", cols_class="lg:grid-cols-3") %}
 <section class="py-16 md:py-20 {{ bg_class }} text-slate-900 border-b border-slate-200">
   <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
     <div class="max-w-3xl mb-10">
@@ -31,7 +34,7 @@
       <p class="font-body text-base text-slate-600 mt-5 leading-relaxed">{{ intro }}</p>
       {% endif %}
     </div>
-    <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <ol class="grid grid-cols-1 md:grid-cols-2 {{ cols_class }} gap-6">
       {% for step in steps %}
       <li class="bg-white border border-slate-200 rounded-xl p-7 border-t-4 border-t-gold-500 shadow-sm flex flex-col justify-between">
         <div>
@@ -78,7 +81,7 @@
 </section>
 {% endmacro %}
 
-{% macro faq_section(heading, faqs, bg_class="bg-slate-50") %}
+{% macro faq_section(heading, faqs, bg_class="bg-slate-50", see_all_label="", see_all_url="") %}
 <section class="py-16 md:py-20 {{ bg_class }} text-slate-900">
   <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
     <div class="max-w-3xl mb-10">
@@ -93,6 +96,14 @@
       </div>
       {% endfor %}
     </div>
+    {% if see_all_label and see_all_url %}
+    <div class="mt-8">
+      <a href="{{ see_all_url }}" class="inline-flex items-center space-x-2 text-navy-900 hover:text-gold-600 font-nav text-xs font-bold uppercase tracking-wider transition-colors group">
+        <span>{{ see_all_label }}</span>
+        <span class="material-symbols-outlined text-base text-gold-500 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+    {% endif %}
   </div>
 </section>
 {% endmacro %}
