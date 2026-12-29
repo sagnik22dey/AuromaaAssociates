@@ -314,9 +314,19 @@ function initMobileMenu() {
   const menu = document.getElementById("mobile-menu");
   if (!btn || !menu) return;
 
+  function updateMaxHeight() {
+    if (menu.classList.contains("hidden")) return;
+    const top = Math.max(0, menu.getBoundingClientRect().top);
+    menu.style.maxHeight = `${Math.max(200, window.innerHeight - top)}px`;
+  }
+
   btn.addEventListener("click", () => {
     menu.classList.toggle("hidden");
+    updateMaxHeight();
   });
+
+  window.addEventListener("resize", updateMaxHeight);
+  window.addEventListener("scroll", updateMaxHeight, { passive: true });
 }
 
 function initFaq() {

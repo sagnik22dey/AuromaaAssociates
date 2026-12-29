@@ -9,92 +9,86 @@ FAQ_DISCLAIMER = (
 
 FAQ_SECTIONS = [
     {
-        "slug": "designs",
-        "label": "Designs",
-        "heading": "Design",
-        "intro": "Answers to common questions about industrial design registration in India and internationally.",
-        "cta_prompt": "Need help registering a design?",
-        "cta_label": "Talk to Our Design Team",
-        "cta_url": "/practice-areas/industrial-design",
+        "slug": "patents",
+        "label": "Patents",
+        "heading": "Patent",
+        "intro": "Answers to common questions about patents and patent filing in India and internationally.",
+        "cta_prompt": "Have an invention to protect?",
+        "cta_label": "Talk to Our Patent Team",
+        "cta_url": "/practice-areas/patent",
         "disclaimer": FAQ_DISCLAIMER,
         "items": [
             {
-                "question": "What is an industrial design?",
+                "question": "What is a patent?",
                 "paragraphs": [
-                    "An industrial design is the look of a product: its shape, configuration, pattern, ornament, or lines and colours, in two or three dimensions. Design law protects how a product looks, not how it works. Methods of construction and purely functional features are not covered."
+                    "A patent is an exclusive right granted for an invention, a new product or process that solves a technical problem. In return for publicly disclosing how the invention works, the owner can stop others from making, using, selling or importing it without permission."
                 ],
                 "bullets": [],
             },
             {
-                "question": "Which designs cannot be registered?",
+                "question": "What can be patented?",
                 "paragraphs": [
-                    "In most countries, a design cannot be registered if it:"
+                    "In almost every country, an invention can be patented if it is new, involves an inventive step (it is not obvious to an expert in the field), and is capable of industrial application."
+                ],
+                "bullets": [],
+            },
+            {
+                "question": "What cannot be patented?",
+                "paragraphs": [
+                    "The exclusions vary by country, but commonly include:"
                 ],
                 "bullets": [
-                    {"label": "", "text": "is not new or original;"},
-                    {"label": "", "text": "was made public before the filing or priority date (a few countries, such as the US and the EU, allow a short grace period);"},
-                    {"label": "", "text": "is not significantly different from existing designs; or"},
-                    {"label": "", "text": "is contrary to public order or morality."},
+                    {"label": "", "text": "discoveries, scientific theories and mathematical methods;"},
+                    {"label": "", "text": "computer programs as such and business methods, in many countries including India and Europe;"},
+                    {"label": "", "text": "methods of medical treatment, in many countries outside the US;"},
+                    {"label": "", "text": "plant and animal varieties;"},
+                    {"label": "", "text": "in India, new forms of known substances without significantly enhanced efficacy."},
                 ],
             },
             {
-                "question": 'What counts as a "product" or "article" for design registration?',
+                "question": "How long does a patent last?",
                 "paragraphs": [
-                    "Generally, anything made industrially or by hand, including a part that can be made and sold separately. Under India's Designs Act, 2000, for example, an article is any article of manufacture, whether wholly artificial or partly natural."
+                    "In most countries, 20 years from the filing date, provided the renewal fees are paid."
                 ],
                 "bullets": [],
             },
             {
-                "question": "Why should I register my design?",
+                "question": "What is a provisional patent application?",
                 "paragraphs": [
-                    "Buyers often choose products for their look as well as their function. Design registration gives you the exclusive right to that look, so competitors cannot copy it and profit from your creative work."
+                    "A shorter application, available in countries such as the US, India and Australia, that secures an early filing date while the invention is still being developed. The complete application must follow within 12 months."
                 ],
                 "bullets": [],
             },
             {
-                "question": "What are the requirements for design registration?",
+                "question": "How do I get a patent?",
                 "paragraphs": [],
                 "bullets": [
-                    {"label": "New or original:", "text": "not published or used before the filing date."},
-                    {"label": "About appearance:", "text": "shape, configuration, pattern or ornamentation of a product."},
-                    {"label": "Applied to a product:", "text": "capable of being applied to an article by an industrial process. One-off artworks are usually excluded."},
-                    {"label": "Visible:", "text": "judged by the eye on the finished product. Features hidden in normal use generally do not count."},
-                    {"label": "Not purely functional:", "text": "a mode of construction or mechanical device cannot be registered as a design."},
-                    {"label": "Local rules:", "text": "some countries add requirements; in India, for example, a design must not include a trademark or artistic work."},
+                    {"label": "", "text": "Run a patentability search."},
+                    {"label": "", "text": "File a provisional or complete application, nationally or under the PCT."},
+                    {"label": "", "text": "The application is published, normally 18 months after the priority date."},
+                    {"label": "", "text": "Request examination where required, within each office's deadline."},
+                    {"label": "", "text": "Respond to the examination report and attend any hearing."},
+                    {"label": "", "text": "If the objections are resolved, the patent is granted."},
                 ],
             },
             {
-                "question": "Can labels, stamps or cards be registered as designs?",
+                "question": "Should I tell anyone about my invention before filing?",
                 "paragraphs": [
-                    "It depends on the country. In India, for example, they cannot be registered if removing the decoration leaves only a plain piece of paper or metal, so the design is not part of the article itself."
-                ],
-                "bullets": [],
-            },
-            {
-                "question": "How long does design registration last?",
-                "paragraphs": [
-                    "It varies by country. In India, protection lasts up to 15 years (10 years, plus one 5-year extension). In the EU, it lasts up to 25 years in 5-year terms. A US design patent lasts 15 years from grant."
+                    "No. Most countries require absolute novelty, so public disclosure before filing can destroy your right to a patent. A few, such as the US, allow a limited grace period, but it is safest not to rely on it. Use a confidentiality agreement if you must discuss the invention."
                 ],
                 "bullets": [],
             },
             {
-                "question": "Do I need to manufacture the product before applying?",
+                "question": "Does a patent in one country protect my invention abroad?",
                 "paragraphs": [
-                    "No. You can register a design as a concept, as long as it can be applied to a product."
+                    "No. Patents are territorial. To protect an invention in other countries, you file there, usually through a PCT international application, which keeps your options open in over 150 countries."
                 ],
                 "bullets": [],
             },
             {
-                "question": "Why should I file my design application early?",
+                "question": "How do I check the status of my patent application?",
                 "paragraphs": [
-                    "Most countries follow a first-to-file rule: if two people apply for similar designs, the earlier application wins. Showing or selling the design before filing can also destroy its novelty."
-                ],
-                "bullets": [],
-            },
-            {
-                "question": "Can I file again for a design whose application was abandoned?",
-                "paragraphs": [
-                    "Usually yes, as long as the design has not been published or made public in the meantime."
+                    "Each patent office has an online register, such as IP India's patent search, the USPTO's Patent Center and the European Patent Register. Our clients also receive regular updates from us."
                 ],
                 "bullets": [],
             },
@@ -248,86 +242,92 @@ FAQ_SECTIONS = [
         ],
     },
     {
-        "slug": "patents",
-        "label": "Patents",
-        "heading": "Patent",
-        "intro": "Answers to common questions about patents and patent filing in India and internationally.",
-        "cta_prompt": "Have an invention to protect?",
-        "cta_label": "Talk to Our Patent Team",
-        "cta_url": "/practice-areas/patent",
+        "slug": "designs",
+        "label": "Designs",
+        "heading": "Design",
+        "intro": "Answers to common questions about industrial design registration in India and internationally.",
+        "cta_prompt": "Need help registering a design?",
+        "cta_label": "Talk to Our Design Team",
+        "cta_url": "/practice-areas/industrial-design",
         "disclaimer": FAQ_DISCLAIMER,
         "items": [
             {
-                "question": "What is a patent?",
+                "question": "What is an industrial design?",
                 "paragraphs": [
-                    "A patent is an exclusive right granted for an invention, a new product or process that solves a technical problem. In return for publicly disclosing how the invention works, the owner can stop others from making, using, selling or importing it without permission."
+                    "An industrial design is the look of a product: its shape, configuration, pattern, ornament, or lines and colours, in two or three dimensions. Design law protects how a product looks, not how it works. Methods of construction and purely functional features are not covered."
                 ],
                 "bullets": [],
             },
             {
-                "question": "What can be patented?",
+                "question": "Which designs cannot be registered?",
                 "paragraphs": [
-                    "In almost every country, an invention can be patented if it is new, involves an inventive step (it is not obvious to an expert in the field), and is capable of industrial application."
-                ],
-                "bullets": [],
-            },
-            {
-                "question": "What cannot be patented?",
-                "paragraphs": [
-                    "The exclusions vary by country, but commonly include:"
+                    "In most countries, a design cannot be registered if it:"
                 ],
                 "bullets": [
-                    {"label": "", "text": "discoveries, scientific theories and mathematical methods;"},
-                    {"label": "", "text": "computer programs as such and business methods, in many countries including India and Europe;"},
-                    {"label": "", "text": "methods of medical treatment, in many countries outside the US;"},
-                    {"label": "", "text": "plant and animal varieties;"},
-                    {"label": "", "text": "in India, new forms of known substances without significantly enhanced efficacy."},
+                    {"label": "", "text": "is not new or original;"},
+                    {"label": "", "text": "was made public before the filing or priority date (a few countries, such as the US and the EU, allow a short grace period);"},
+                    {"label": "", "text": "is not significantly different from existing designs; or"},
+                    {"label": "", "text": "is contrary to public order or morality."},
                 ],
             },
             {
-                "question": "How long does a patent last?",
+                "question": 'What counts as a "product" or "article" for design registration?',
                 "paragraphs": [
-                    "In most countries, 20 years from the filing date, provided the renewal fees are paid."
+                    "Generally, anything made industrially or by hand, including a part that can be made and sold separately. Under India's Designs Act, 2000, for example, an article is any article of manufacture, whether wholly artificial or partly natural."
                 ],
                 "bullets": [],
             },
             {
-                "question": "What is a provisional patent application?",
+                "question": "Why should I register my design?",
                 "paragraphs": [
-                    "A shorter application, available in countries such as the US, India and Australia, that secures an early filing date while the invention is still being developed. The complete application must follow within 12 months."
+                    "Buyers often choose products for their look as well as their function. Design registration gives you the exclusive right to that look, so competitors cannot copy it and profit from your creative work."
                 ],
                 "bullets": [],
             },
             {
-                "question": "How do I get a patent?",
+                "question": "What are the requirements for design registration?",
                 "paragraphs": [],
                 "bullets": [
-                    {"label": "", "text": "Run a patentability search."},
-                    {"label": "", "text": "File a provisional or complete application, nationally or under the PCT."},
-                    {"label": "", "text": "The application is published, normally 18 months after the priority date."},
-                    {"label": "", "text": "Request examination where required, within each office's deadline."},
-                    {"label": "", "text": "Respond to the examination report and attend any hearing."},
-                    {"label": "", "text": "If the objections are resolved, the patent is granted."},
+                    {"label": "New or original:", "text": "not published or used before the filing date."},
+                    {"label": "About appearance:", "text": "shape, configuration, pattern or ornamentation of a product."},
+                    {"label": "Applied to a product:", "text": "capable of being applied to an article by an industrial process. One-off artworks are usually excluded."},
+                    {"label": "Visible:", "text": "judged by the eye on the finished product. Features hidden in normal use generally do not count."},
+                    {"label": "Not purely functional:", "text": "a mode of construction or mechanical device cannot be registered as a design."},
+                    {"label": "Local rules:", "text": "some countries add requirements; in India, for example, a design must not include a trademark or artistic work."},
                 ],
             },
             {
-                "question": "Should I tell anyone about my invention before filing?",
+                "question": "Can labels, stamps or cards be registered as designs?",
                 "paragraphs": [
-                    "No. Most countries require absolute novelty, so public disclosure before filing can destroy your right to a patent. A few, such as the US, allow a limited grace period, but it is safest not to rely on it. Use a confidentiality agreement if you must discuss the invention."
-                ],
-                "bullets": [],
-            },
-            {
-                "question": "Does a patent in one country protect my invention abroad?",
-                "paragraphs": [
-                    "No. Patents are territorial. To protect an invention in other countries, you file there, usually through a PCT international application, which keeps your options open in over 150 countries."
+                    "It depends on the country. In India, for example, they cannot be registered if removing the decoration leaves only a plain piece of paper or metal, so the design is not part of the article itself."
                 ],
                 "bullets": [],
             },
             {
-                "question": "How do I check the status of my patent application?",
+                "question": "How long does design registration last?",
                 "paragraphs": [
-                    "Each patent office has an online register, such as IP India's patent search, the USPTO's Patent Center and the European Patent Register. Our clients also receive regular updates from us."
+                    "It varies by country. In India, protection lasts up to 15 years (10 years, plus one 5-year extension). In the EU, it lasts up to 25 years in 5-year terms. A US design patent lasts 15 years from grant."
+                ],
+                "bullets": [],
+            },
+            {
+                "question": "Do I need to manufacture the product before applying?",
+                "paragraphs": [
+                    "No. You can register a design as a concept, as long as it can be applied to a product."
+                ],
+                "bullets": [],
+            },
+            {
+                "question": "Why should I file my design application early?",
+                "paragraphs": [
+                    "Most countries follow a first-to-file rule: if two people apply for similar designs, the earlier application wins. Showing or selling the design before filing can also destroy its novelty."
+                ],
+                "bullets": [],
+            },
+            {
+                "question": "Can I file again for a design whose application was abandoned?",
+                "paragraphs": [
+                    "Usually yes, as long as the design has not been published or made public in the meantime."
                 ],
                 "bullets": [],
             },

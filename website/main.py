@@ -11,7 +11,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 from fastapi import FastAPI, Request, Form, HTTPException, BackgroundTasks
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -544,7 +544,7 @@ async def faq(request: Request):
         "faq",
         extra_context={
             "faq_sections": FAQ_SECTIONS,
-            "active_tab": "designs",
+            "active_tab": "patents",
             "active_section": FAQ_SECTIONS[0],
             "is_category_route": False,
         },
@@ -638,6 +638,12 @@ async def terms_of_use(request: Request):
 async def careers(request: Request):
     """Render careers and legal opportunities page."""
     return render_page(request, "pages/careers.html", "/careers", "careers")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    """Serve the firm logo as the favicon to prevent 404 requests."""
+    return FileResponse(BASE_DIR / "static" / "images" / "logo.png", media_type="image/png")
 
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
